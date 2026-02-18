@@ -14,10 +14,11 @@ def convert_population(value):
         Float value in standard form
     """
     if isinstance(value, str):
-        if 'M' in value:
-            return float(value.replace('M', '')) * 1e6
-        elif 'K' in value:
-            return float(value.replace('K', '')) * 1e3
+        value_upper = value.upper()
+        if 'M' in value_upper:
+            return float(value.replace('M', '').replace('m', '')) * 1e6
+        elif 'K' in value_upper:
+            return float(value.replace('K', '').replace('k', '')) * 1e3
     return float(value)
 
 
@@ -32,7 +33,7 @@ def main():
         return
     
     # Select countries (Change these to your campus country and comparison)
-    country1 = "France"
+    country1 = "United Arab Emirates"
     country2 = "Belgium"
     
     try:
@@ -77,7 +78,8 @@ def main():
         ))
         
         plt.tight_layout()
-        plt.show()
+        plt.savefig(f"{country1}_vs_{country2}_population.png")
+        print(f"Plot saved to {country1}_vs_{country2}_population.png")
         
     except Exception as e:
         print(f"Error: {e}")

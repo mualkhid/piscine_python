@@ -46,7 +46,8 @@ def main():
         plt.xscale('log')  # Use log scale for GDP
         plt.grid(True, alpha=0.3)
         plt.tight_layout()
-        plt.show()
+        plt.savefig(f"life_expectancy_vs_gdp_{year}.png")
+        print(f"Plot saved to life_expectancy_vs_gdp_{year}.png")
         
     except Exception as e:
         print(f"Error: {e}")

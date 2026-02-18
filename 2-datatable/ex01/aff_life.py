@@ -13,7 +13,7 @@ def main():
         return
     
     # Select country (Change this to your campus country)
-    country = "France"
+    country = "United Arab Emirates"
     
     try:
         # Get the row for the selected country
@@ -35,7 +35,8 @@ def main():
         plt.ylabel("Life expectancy")
         plt.grid(True, alpha=0.3)
         plt.tight_layout()
-        plt.show()
+        plt.savefig(f"{country}_life_expectancy.png")
+        print(f"Plot saved to {country}_life_expectancy.png")
         
     except Exception as e:
         print(f"Error: {e}")
